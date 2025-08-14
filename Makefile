@@ -1,4 +1,4 @@
-PYTHON := python
+PYTHON := python2
 MD5    := md5sum -c --quiet
 
 .SUFFIXES:
@@ -50,24 +50,24 @@ $(all_obj): $$*.tx $$(patsubst %.asm, %.tx, $$($$*_dep))
 	@$(gfx) 2bpp $(2bppq);    $(eval 2bppq :=)
 	@$(gfx) 1bpp $(1bppq);    $(eval 1bppq :=)
 	@$(pic) compress $(picq); $(eval picq  :=)
-	rgbasm -h -o $@ $*.tx
+	rgbds/rgbasm -h -o $@ $*.tx
 
 
-link    := rgblink -n $*.sym -m $*.map
+link    := rgbds/rgblink -n $*.sym -m $*.map
 dmg_opt :=  -jsv -k 01 -l 0x33 -m 0x13 -p 0 -r 03
 cgb_opt := -cjsv -k 01 -l 0x33 -m 0x1b -p 0 -r 03
 
 pokered.gbc: $(red_obj)
 	$(link) -o $@ $^
-	rgbfix $(dmg_opt) -t "POKEMON RED" $@
+	rgbds/rgbfix $(dmg_opt) -t "POKEMON RED" $@
 
 pokeblue.gbc: $(blue_obj)
 	$(link) -o $@ $^
-	rgbfix $(dmg_opt) -t "POKEMON BLUE" $@
+	rgbds/rgbfix $(dmg_opt) -t "POKEMON BLUE" $@
 
 pokeyellow.gbc: $(yellow_obj)
 	$(link) -o $@ $^
-	rgbfix $(cgb_opt) -t "POKEMON YELLOW" $@
+	rgbds/rgbfix $(cgb_opt) -t "POKEMON YELLOW" $@
 
 
 %.2bpp: %.png
